@@ -56,6 +56,8 @@ REFRESH_SECRET="tu_refresh_secret"
 npm install
 ```
 
+`node_modules` no se sube al repositorio; se crea automaticamente cuando ejecutas `npm install`.
+
 2. Generar cliente de Prisma:
 
 ```bash
