@@ -1,0 +1,75 @@
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role{
+  ADMIN
+  USER
+}
+
+enum EstadoPago{
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+enum EstadoReserva{
+  PENDIENTE
+  CONFIRMADA
+  CANCELADA
+}
+
+model User {
+  id       String  @id @default(uuid())
+  name     String?  
+  email    String  @unique
+  password String  
+  role     Role    @default(USER)
+  reservas Reserva[]
+  agents   Agent[]
+}
+
+model Reserva {
+  id           String       @id @default(uuid())
+  initTime     DateTime
+  endTime      DateTime
+  status       EstadoReserva @default(PENDIENTE)
+  totalAmount   Float
+
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+
+  pago          Pago?
+  createdAt     DateTime      @default(now())
+}
+
+model Pago{
+  id           String       @id @default(uuid())
+  idTransaccion String      @unique
+  amount       Float
+  datePrice    DateTime     @default(now())
+  status       EstadoPago   @default(PENDIENTE)
+  reservaId    String       @unique //garantiza que cada reserva tenga un pago asociado
+  reserva      Reserva      @relation(fields: [reservaId], references: [id])
+}
+
+model Agent {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  type        String
+  config      Json     // Para guardar configuraciones flexibles
+  isPublic    Boolean  @default(true)
+  
+  // Relación con el usuario
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+
+  createdAt   DateTime @default(now())
+}
