@@ -17,11 +17,11 @@ export async function POST(req: Request) {
             user: authData.user
         });
 
-        // se guarda el acces token el que revisara el Middleware
+            // se guarda el acces token el que revisara el Middleware
         res.cookies.set("accessToken", authData.accessToken, {
             httpOnly: true,
             path: "/",
-            maxAge: 60 * 15, // 15 minutos (o lo que hayas puesto en tu jwt.ts)
+            maxAge: 60 * 15, // 15 minutos
             sameSite: 'lax',
         });
 
